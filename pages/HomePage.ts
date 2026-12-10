@@ -4,12 +4,8 @@ export class HomePage {
   readonly page: Page;
   readonly searchInput: Locator;
   readonly searchButton: Locator;
-  readonly searchCaption: Locator;
-  readonly productNames: Locator;
-  readonly sortDropdown: Locator;
-  readonly productPrices: Locator;
-  readonly priceLowToHighOption: Locator;
-  readonly categoryCheckboxes: Locator;
+  readonly searchCaption: Locator; //
+  readonly productNames: Locator; //
   readonly productLinks: Locator;
 
   constructor(page: Page) {
@@ -18,12 +14,7 @@ export class HomePage {
     this.searchButton = page.locator('[data-test="search-submit"]');
     this.searchCaption = page.locator('[data-test="search-caption"]');
     this.productNames = page.locator('[data-test="product-name"]');
-    this.sortDropdown = page.locator('[data-test="sort"]');
-    this.productPrices = page.locator('[data-test="product-price"]');
-    this.categoryCheckboxes = page.locator('[data-test="checkbox"] input');
     this.productLinks = page.locator('a[href^="/product/"]');
-    this.priceLowToHighOption = page.getByText('Price (Low - High)', {
-    exact: true,});
 
   }
 
@@ -36,11 +27,6 @@ export class HomePage {
     await this.searchButton.click();
   }
 
-  async sortByPriceLowToHigh() {
-  await this.sortDropdown.selectOption({ label: 'Price (Low - High)' });
-
-  }
-
   getProductsNotMatching(term: string): Locator {
     return this.productNames.filter({
       hasNotText: term,
@@ -49,14 +35,6 @@ export class HomePage {
 
   async selectCategory(category: string) {
   await this.page.getByLabel(category, { exact: true }).check();
-  }
- 
-  async getProductPrices(): Promise<number[]> {
-    const prices = await this.productPrices.allTextContents();
-
-    return prices.map((price) =>
-      Number(price.replace('$', '').trim())
-    );
   }
 
   async getDisplayedProducts() {
@@ -70,10 +48,6 @@ export class HomePage {
     name: name.trim(),
   }));
  }
-
-  async expectProductsDisplayed() {
-    await expect(this.productPrices.first()).toBeVisible();
-  }
 
   async openProduct(productName: string) {
     const product = this.productNames
