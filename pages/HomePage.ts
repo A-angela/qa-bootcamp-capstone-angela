@@ -10,6 +10,7 @@ export class HomePage {
   readonly productPrices: Locator;
   readonly priceLowToHighOption: Locator;
   readonly categoryCheckboxes: Locator;
+  readonly productLinks: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -20,6 +21,7 @@ export class HomePage {
     this.sortDropdown = page.locator('[data-test="sort"]');
     this.productPrices = page.locator('[data-test="product-price"]');
     this.categoryCheckboxes = page.locator('[data-test="checkbox"] input');
+    this.productLinks = page.locator('a[href^="/product/"]');
     this.priceLowToHighOption = page.getByText('Price (Low - High)', {
     exact: true,});
 
@@ -56,6 +58,18 @@ export class HomePage {
       Number(price.replace('$', '').trim())
     );
   }
+
+  async getDisplayedProducts() {
+  const names = await this.productNames.allTextContents();
+  const links = await this.productLinks.evaluateAll((elements) =>
+    elements.map((element) => element.getAttribute('href'))
+  );
+
+  return names.map((name, index) => ({
+    id: links[index]?.split('/').pop(),
+    name: name.trim(),
+  }));
+ }
 
   async expectProductsDisplayed() {
     await expect(this.productPrices.first()).toBeVisible();
