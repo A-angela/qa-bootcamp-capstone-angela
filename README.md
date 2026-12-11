@@ -1,21 +1,11 @@
-# QA Bootcamp Week 2 Starter
+# QA Bootcamp Campstone
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+This project contains automated and manual tests for the product search, filtering, sorting, and product-listing functionality of the Practice Software Testing website.
 
 - TypeScript
 - Playwright (UI testing)
 - Postman (API testing)
 - The Toolshop REST API
-
-There are no tests in this repo. You will write them during the week.
-
-## Prerequisites
-
-Install these before you start:
-
-- [Node.js](https://nodejs.org/) (the current LTS version)
-- [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/)
 
 ## Setup
 
@@ -25,7 +15,6 @@ Run these steps in order from a terminal.
 
    ```bash
    git clone <repo-url>
-   cd qa-bootcamp-week2-starter
    ```
 
 2. Install the dependencies:
@@ -56,16 +45,53 @@ Run these steps in order from a terminal.
 
    This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
 
-> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
+## How to run the tests
+```bash
+npm ci
+```
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
+```
+
+## Test Coverage
+
+### Automated Tests
+The following scenarios were automated:
+- TS-01: Search for matching products — Passed.
+- TS-03: Compare UI and API search results — Failed; defect documented in docs/defects.md.
+- TS-07: Test price-range boundaries through the API — Passed.
+
+### Manual Tests Completed
+The following scenarios were tested manually:
+- TS-02: Search using different capitalisation — Passed.
+- TS-06: Filter by a valid price range — Passed.
+- TS-08: Combine category and price filters — Passed.
+- TS-14: Review the appearance and usability of the price-range slider — Passed.
+
+### Scenarios not covered
+The following scenarios were not tested because of time limitations:
+- TS-04: Filter by one or multiple categories.
+- TS-05: Change and clear a category filter.
+- TS-09: Sort products by name.
+- TS-10: Sort products by price.
+- TS-11: Compare combined UI filters with the API.
+- TS-12: Check that the search, filter, price-range, and sort controls are easy to understand.
+- TS-13: Check whether category assignments make sense.
+These untested scenarios represent remaining coverage gaps and should be considered when assessing the release risk.
+
+## Known defects
+The automated UI/API comparison for TS-03 identified a possible defect where the UI and API search results do not match as expected.
+The full defect report, including the reproduction steps, expected result, actual result, evidence, and severity, is available in: `docs/defects.md`
 
 ## Folders
 
 | Folder     | What it is for |
 |------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
+| `tests/`   | Playwright tests. Automated tests for the test scenarios. |
 | `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
-
-## Scripts
-
-- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
-- `npm test`: runs the Playwright tests in `tests/`.
+|`pages/`    | Page objects. Page object `HomePage` for the locators |
