@@ -1,4 +1,4 @@
-## Scope
+# Scope
 
 I will test product search, category filtering, price-range filtering, and product sorting through both the Toolshop UI and API.
 
